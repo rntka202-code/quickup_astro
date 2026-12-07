@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Stars from '../Stars.astro';
+import rv1a from '../../assets/img/rv1a.jpg';
+import rv1b from '../../assets/img/rv1b.jpg';
+import rv1c from '../../assets/img/rv1c.jpg';
+import rv2a from '../../assets/img/rv2a.jpg';
+import rv3a from '../../assets/img/rv3a.jpg';
+import rv4a from '../../assets/img/rv4a.jpg';
+import rv4b from '../../assets/img/rv4b.jpg';
+
+const scores = [
+  ['가성비', '성능에 비해 저렴해요'],
+  ['디자인', '아주 만족해요'],
+  ['화질', '아주 만족해요'],
+];
+
+const columns = [
+  [
+    { who: '유*철', date: '2026.03.21', photos: [rv1a, rv1b, rv1c], title: '최고예요! 추가 주문 했습니다',
+      body: '회사에서 사용하려고 구매했는데 너무 만족스러워서 가정용으로 하나 더 주문했습니다. 가성비 최고의 선택입니다!' },
+    { who: '윤*서', date: '2026.09.21', photos: [rv3a] },
+  ],
+  [
+    { who: '김*진', date: '2026.08.10', photos: [rv2a] },
+    { who: '정*서', date: '2026.06.17', photos: [rv4a, rv4b], title: '선명한 화질, 스피커까지',
+      body: '화질은 말할 것도 없고 스피커까지 내장이라 너무 좋아요' },
+  ],
+];
+---
+
+<section class="review" id="review" aria-labelledby="review-title">
+  <div class="wrap">
+    <div class="center">
+      <span class="pill">상품리뷰</span>
+      <h2 class="h2" id="review-title">고객의 선택을 돕는 <span class="en">REVIEW</span></h2>
+      <p class="sub">실제 구매자의 자발적 리뷰가 축적될 수 있도록<br />리뷰와 고객 경험 관리 전략을 지원합니다</p>
+    </div>
+    <div class="masonry">
+      {columns.map((col) => (
+        <div class="mcol">
+          {col.map((r) => (
+            <article class="rv">
+              <div class="who">{r.who}</div>
+              <Stars class="st" full={5} date={r.date} />
+              <div class="ph">
+                {r.photos.map((p) => <Image src={p} alt={`${r.who} 님의 구매 리뷰 사진`} />)}
+              </div>
+              <dl>{scores.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+              {r.title && <div class="ttl">{r.title}</div>}
+              {r.body && <p>{r.body}</p>}
+            </article>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

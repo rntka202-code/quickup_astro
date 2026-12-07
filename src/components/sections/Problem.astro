@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import numA from '../../assets/img/02_image_A.png';
+import numB from '../../assets/img/02_image_B.png';
+import numC from '../../assets/img/02_image_C.png';
+
+const pillars = [
+  { img: numA, n: '01', title: 'TOP RANK', b: '보여지지 않으면', rest: '판매되지 않아요' },
+  { img: numB, n: '02', title: 'REVIEW', b: '리뷰가 없다면', rest: '구매로 이어지지 않아요' },
+  { img: numC, n: '03', title: 'TRAFFIC', b: '트래픽 유입이 없다면', rest: '지속될 수 없어요' },
+];
+---
+
+<section class="problem" aria-labelledby="problem-title">
+  <div class="wrap">
+    <h2 class="h2" id="problem-title">상품은 좋은데,<br />왜 주문은 늘지 않을까요?</h2>
+    <p class="sub">
+      문제는 상품자체가 아니라, 판매 프로세스에 있습니다<br />상품을 단순히 등록하는 것만으로는 충분하지 않습니다
+    </p>
+  </div>
+</section>
+
+<section class="pillars" aria-label="판매 성장의 3가지 조건">
+  <div class="wrap pgrid">
+    {pillars.map((p) => (
+      <div>
+        <Image class="num" src={p.img} alt={p.n} />
+        <h3 lang="en">{p.title}</h3>
+        <p><b>{p.b}</b><br />{p.rest}</p>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sprite from '../components/Sprite.astro';
+import Hero from '../components/sections/Hero.astro';
+import Problem from '../components/sections/Problem.astro';
+import TopRank from '../components/sections/TopRank.astro';
+import Different from '../components/sections/Different.astro';
+import Review from '../components/sections/Review.astro';
+import Traffic from '../components/sections/Traffic.astro';
+import Erp from '../components/sections/Erp.astro';
+import Plus from '../components/sections/Plus.astro';
+import Data from '../components/sections/Data.astro';
+import Cafe from '../components/sections/Cafe.astro';
+import Faq from '../components/sections/Faq.astro';
+import Cta from '../components/sections/Cta.astro';
+import Footer from '../components/sections/Footer.astro';
+import { homeSchema } from '../lib/schema';
+---
+
+<BaseLayout schema={homeSchema()}>
+  <Sprite />
+  <Hero />
+  <main id="main">
+    <Problem />
+    <TopRank />
+    <Different />
+    <Review />
+    <Traffic />
+    <Erp />
+    <Plus />
+    <Data />
+    <Cafe />
+    <Faq />
+    <Cta />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  // 고정 크기로 설계한 목업(stage)을 컨테이너 폭에 맞춰 벡터 그대로 축소/확대
+  const boxes = [...document.querySelectorAll<HTMLElement>('.stage-box')];
+  const fit = () => {
+    for (const b of boxes) {
+      const w = +(b.dataset.w ?? 0);
+      const h = +(b.dataset.h ?? 0);
+      const st = b.firstElementChild as HTMLElement | null;
+      const avail = b.parentElement?.clientWidth ?? w;
+      const sc = Math.min(1, avail / w);
+      b.style.width = w * sc + 'px';
+      b.style.height = h * sc + 'px';
+      if (st) st.style.transform = 'scale(' + sc + ')';
+    }
+  };
+  new ResizeObserver(fit).observe(document.body);
+  fit();
+</script>

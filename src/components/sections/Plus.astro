@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import sns from '../../assets/img/06_image_7.png';
+---
+
+<section class="plus" id="plus" aria-labelledby="plus-title">
+  <div class="wrap center">
+    <p class="grad-txt lbl" lang="en">Plus+ Service</p>
+    <h2 class="h2" id="plus-title">더 넓은 매출 기회를 위한 연계 프로그램</h2>
+
+    <Image
+      class="sns"
+      src={sns}
+      widths={[560, 820, 1098]}
+      sizes="(max-width: 1146px) 100vw, 1098px"
+      alt="인스타그램 추천 콘텐츠 화면과 유튜브·인스타그램·틱톡·X·스레드 아이콘"
+    />
+
+    <div class="after">
+      <h3 class="h2">일상 속 추천이<br />구매로 이어지도록</h3>
+      <p class="sub">SNS 트렌드를 반영한 쿠팡 추천템, 실사용 후기 등 맞춤형 콘텐츠 제작과<br />인플루언서 시딩을 통한 상품 인지도 확보</p>
+    </div>
+  </div>
+</section>

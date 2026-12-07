@@ -1,0 +1,16 @@
+---
+import { SITE } from '../../config/site';
+
+const { consultUrl, kakao, phone } = SITE.contact;
+const href = consultUrl || kakao || (phone ? `tel:${phone.replace(/[^0-9+]/g, '')}` : '#contact');
+const external = /^https?:/.test(href);
+---
+
+<section class="cta" id="contact" aria-labelledby="cta-title">
+  <div class="wrap">
+    <svg class="q" viewBox="0 0 100.0 95.4" role="img" aria-label="QUICK UP"><use href="#q"></use></svg>
+    <h2 id="cta-title">일 매출 500만원 어렵지 않습니다</h2>
+    <p>지금, 퀵업으로 빠른 판매성장을 시작해보세요</p>
+    <a href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>무료 컨설팅 신청하기</a>
+  </div>
+</section>

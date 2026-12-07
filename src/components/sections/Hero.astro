@@ -1,0 +1,24 @@
+---
+import { Image, getImage } from 'astro:assets';
+import heroBg from '../../assets/img/01_back.png';
+import heroVisual from '../../assets/img/01_image.png';
+
+const bg = await getImage({ src: heroBg, format: 'webp', quality: 80 });
+---
+
+<header class="hero" style={`--hero-bg:url(${bg.src})`}>
+  <h1>광고비에 의존하지 않는<br />쿠팡 상위노출</h1>
+  <p class="lead">유입과 리뷰, 구매 전환까지<br />판매 성장을 위한 전략 설계 헬퍼 퀵:업</p>
+  <p class="logo" lang="en">QUICK UP</p>
+
+  <Image
+    class="hero-visual"
+    src={heroVisual}
+    widths={[640, 960, 1403]}
+    sizes="(max-width: 1920px) 73vw, 1403px"
+    alt="쿠팡 윙 판매자센터 화면과 검색결과 상위노출·매출상승 카드"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+</header>

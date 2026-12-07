@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Stars from '../Stars.astro';
+import mon1 from '../../assets/img/mon1.jpg';
+import mon2 from '../../assets/img/mon2.jpg';
+import mon3 from '../../assets/img/mon3.jpg';
+import mon4 from '../../assets/img/mon4.jpg';
+---
+
+<section class="diff" id="different" aria-labelledby="diff-title">
+  <div class="wrap">
+    <p class="grad-txt lbl" lang="en">Different</p>
+    <h2 class="h2" id="diff-title">광고라는 선입견 없이, 구매까지</h2>
+    <p class="sub">구매의사를 낮출 수 있는 광고 표시 없이<br />자연스러운 상위노출로 구매 전환의 기회를 높입니다</p>
+  </div>
+</section>
+
+<section class="band" aria-label="광고 노출 상품과 자연 노출 상품 비교 예시">
+  <div class="wrap pgrid4">
+    <article class="prod">
+      <div class="pic"><Image src={mon1} alt="광고 표시가 붙은 상품 예시" /><span class="adpill">광고<i>i</i></span></div>
+      <p class="t">삼성전자 사무용 모니터 IPS 컴퓨터 FHD 베젤 모니터 평면, 68.6cm, 27인치/144Hz</p>
+      <p class="old"><s>400,000원</s></p>
+      <p class="price"><small>56%</small> 173,000원</p>
+      <p class="meta">11/24(화) 도착 예정<br />무료배송 · 오늘출발</p>
+      <Stars full={4} count="50" />
+      <span class="cash">최대 8,650원 적립</span>
+      <span class="adtag">광고 ⓘ</span>
+    </article>
+    <article class="prod">
+      <div class="pic"><Image src={mon2} alt="광고 표시가 붙은 상품 예시" /><span class="adpill">광고<i>i</i></span></div>
+      <p class="t">삼성전자 가성비 컴퓨터 모니터 FHD 업무용 사무용 PC 컴퓨터 모니터, 24인치 IPS 모니터</p>
+      <p class="old"><span class="r">할인</span> · <b>2일 남음</b> <s>300,000원</s></p>
+      <p class="price red"><span class="dc">52%</span>143,000원</p>
+      <p class="meta">11/24(화) 도착 예정<br />무료배송 · 오늘출발</p>
+      <Stars full={5} count="24" />
+      <span class="cash">최대 7,150원 적립</span>
+      <span class="adtag">광고 ⓘ</span>
+    </article>
+    <article class="prod">
+      <div class="pic"><span class="flag">1</span><Image src={mon3} alt="광고 표시 없이 자연 노출 1위에 오른 상품 예시" /></div>
+      <p class="note">와우 4,160원 캐시 적립</p>
+      <p class="t">LG전자 FHD 울트라기어 게이밍 모니터, 68.5cm, 27G414B</p>
+      <p class="old"><span class="r">쿠폰할인</span> <s>219,000원</s></p>
+      <p class="price red"><span class="dc">13%</span>189,000원</p>
+      <p class="meta"><span class="rocket">로켓</span><span class="nb">내일</span> <span class="green">내일(토) 도착</span><br /><b>무료배송</b></p>
+      <Stars full={5} count="256" />
+      <span class="cash">최대 9,450원 적립</span>
+    </article>
+    <article class="prod">
+      <div class="pic"><span class="flag">2</span><Image src={mon4} alt="광고 표시 없이 자연 노출 2위에 오른 상품 예시" /></div>
+      <span class="chip">쿠팡추천</span>
+      <p class="t">한성컴퓨터 FHD IPS 144Hz 게이밍 모니터, 62.2cm, TFG24F14P2(일반)</p>
+      <p class="old"><s>117,200원</s></p>
+      <p class="price"><small>6%</small> 109,000원</p>
+      <p class="meta"><span class="rocket">로켓</span><span class="nb">내일</span> <span class="green">내일(토) 도착</span><br /><b>무료배송</b><br />새 상품, 반품 <b>(12)</b> 최저<b>75,090원</b></p>
+      <Stars full={5} count="5,080" />
+      <span class="cash">최대 4,905원 적립</span>
+    </article>
+  </div>
+</section>

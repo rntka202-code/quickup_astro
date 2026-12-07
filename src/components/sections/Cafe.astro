@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import lgCafe from '../../assets/img/lg_cafe.png';
+import lgPpomppu from '../../assets/img/lg_ppomppu.png';
+import lgFm from '../../assets/img/lg_fm.png';
+import lgDaumcafe from '../../assets/img/lg_daumcafe.png';
+import lgDaum from '../../assets/img/lg_daum.png';
+import cafeLogo from '../../assets/img/cafe_logo.png';
+import c1 from '../../assets/img/cafe1.jpg';
+import c2 from '../../assets/img/cafe2.jpg';
+import c3 from '../../assets/img/cafe3.jpg';
+import c4 from '../../assets/img/cafe4.jpg';
+import c5 from '../../assets/img/cafe5.jpg';
+import c6 from '../../assets/img/cafe6.jpg';
+import c7 from '../../assets/img/cafe7.jpg';
+import c8 from '../../assets/img/cafe8.jpg';
+
+const cafes = [
+  { img: c1, name: 'GET READY<br>WITH ME', isNew: true },
+  { img: c2, name: '고양이라서<br>다행이야', isNew: true },
+  { img: c3, name: '우리 함께<br>여행가요' },
+  { img: c4, name: '드로잉의<br>모든 것' },
+  { img: c5, name: '일러스트<br>고수의길' },
+  { img: c6, name: '핸드메이드<br>팩토리' },
+  { img: c7, name: '디자인이<br>좋아요' },
+  { img: c8, name: '우리집 댕댕<br>저장소' },
+];
+---
+
+<section class="cafe center" id="viral" aria-labelledby="cafe-title">
+  <div class="wrap">
+    <h2 class="h2" id="cafe-title">새로운 유입 경로, 더 넓어지는 판매 기회</h2>
+    <p class="sub">상품별 타깃 분석을 통해 적합한 카페와 커뮤니티를 선별하고,<br />효과적인 외부 유입을 유도하는 바이럴 마케팅</p>
+    <ul class="logos" aria-label="바이럴 마케팅 채널">
+      <li><Image src={lgCafe} alt="네이버 카페" /></li>
+      <li><Image src={lgPpomppu} alt="뽐뿌" /></li>
+      <li><Image src={lgFm} alt="에펨코리아" /></li>
+      <li class="daum"><Image class="ic" src={lgDaumcafe} alt="" /><Image src={lgDaum} alt="다음 카페" /></li>
+    </ul>
+    <div class="phone" role="img" aria-label="네이버 카페 앱 화면 예시">
+      <div aria-hidden="true">
+        <div class="bar"><Image src={cafeLogo} alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"></path></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span></div>
+        <div class="my"><b>내 카페</b><span>최신글 <i class="sw"></i><em>더보기</em></span></div>
+        <div class="cgrid">
+          {cafes.map((c) => (
+            <div><span class="th"><Image src={c.img} alt="" />{c.isNew && <b>N</b>}</span><Fragment set:html={c.name} /></div>
+          ))}
+        </div>
+        <div class="cdots"><i></i><i></i><i></i></div>
+        <div class="news">
+          <div class="t6">정자동 이웃 소식 <svg class="vf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg><span>더보기</span></div>
+          <p><em>이웃</em> 정자동 고양이카페 추천합니다</p>
+          <small>정자동 <svg viewBox="0 0 24 24"><path d="M7 21V10l5-7 1.5 1.2L12.6 9H20l-2 12z M3 10h4v11H3z"></path></svg>32 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12h.01M12 12h.01M16 12h.01"></path></svg>25</small>
+          <p><em>카페</em> 분당 취미 다이빙 하시는 분?</p>
+          <small>정자동 직장인의 삶 <svg viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.4C20 15.4 12 20 12 20z"></path></svg>220 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M8 12h.01M12 12h.01M16 12h.01"></path></svg>62</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

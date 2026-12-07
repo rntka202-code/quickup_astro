@@ -1,0 +1,19 @@
+---
+import { FAQ } from '../../config/site';
+---
+
+<section class="faq center" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <span class="pill">FAQ</span>
+    <h2 class="h2" id="faq-title">쿠팡 상위노출, 자주 묻는 질문</h2>
+    <p class="sub">퀵업 서비스에 대해 가장 많이 받는 질문을 정리했습니다</p>
+    <div class="faq-list">
+      {FAQ.map((f, i) => (
+        <details class="faq-item" open={i === 0}>
+          <summary><h3 style="font:inherit;letter-spacing:inherit">{f.q}</h3></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

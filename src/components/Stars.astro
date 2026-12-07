@@ -1,0 +1,19 @@
+---
+/** 별점 표시 — full: 채워진 별 개수, count: 괄호 안 리뷰 수, date: 리뷰 날짜(리뷰 카드용) */
+interface Props {
+  full?: number;
+  count?: string;
+  date?: string;
+  class?: string;
+}
+const { full = 5, count, date, class: cls = 'stars' } = Astro.props;
+const label = `별점 5점 만점에 ${full}점${count ? `, 리뷰 ${count}개` : ''}`;
+---
+
+<div class={cls} role="img" aria-label={label}>
+  {Array.from({ length: 5 }, (_, i) => (
+    <svg aria-hidden="true" style={i >= full ? 'opacity:.45' : undefined}><use href="#star" /></svg>
+  ))}
+  {count && <Fragment set:html={`&nbsp;(${count})`} />}
+  {date && <span>{date}</span>}
+</div>

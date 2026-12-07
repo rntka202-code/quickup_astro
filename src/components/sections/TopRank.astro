@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import Stars from '../Stars.astro';
+import coupang from '../../assets/img/coupang.png';
+import adMonitor from '../../assets/img/ad_monitor.jpg';
+import monS1 from '../../assets/img/mon_s1.jpg';
+import monS2 from '../../assets/img/mon_s2.jpg';
+
+const nav = [
+  ['#2C74F5', '쿠팡플레이'],
+  ['#3FA0F0', '로켓배송'],
+  ['#3BB54A', '로켓프레시'],
+  ['#F38C1B', '다시 구매'],
+  ['#C4793B', '쿠팡비즈'],
+  ['#A446E8', '로켓직구'],
+  ['#E9B620', '골드박스'],
+];
+---
+
+<section class="toprank center" id="toprank" aria-labelledby="toprank-title">
+  <div class="wrap">
+    <span class="pill">상위노출</span>
+    <h2 class="h2" id="toprank-title">고객이 검색하는 그 순간,<br />더 잘 발견되도록</h2>
+    <p class="sub">상품명과 키워드, 카테고리, 검색 경쟁력을<br />분석해 비광고 영역에서 최상단 노출 개선을 지원합니다</p>
+
+    <div class="stage-box" data-w="1000" data-h="1150" style="max-width:1000px;aspect-ratio:1000/1150" role="img" aria-label="쿠팡 '모니터' 검색 결과 화면 예시: 비광고 영역 최상단에 노출된 상품">
+      <div class="stage" style="width:1000px;height:1150px" aria-hidden="true">
+        <div class="cp" style="text-align:left">
+          <div class="cp-top">
+            <div class="cp-cat"><i></i>카테고리</div>
+            <div class="cp-main">
+              <div class="cp-search"><Image src={coupang} alt="" /><div class="cp-box"><span>전체</span><em>모니터</em></div></div>
+              <div class="cp-nav">{nav.map(([c, t]) => <b style={`--c:${c}`}>{t}</b>)}</div>
+            </div>
+          </div>
+          <div class="cp-bc">&nbsp;&nbsp;&nbsp;전체 &gt; <b>'모니터'</b></div>
+          <div class="cp-body">
+            <div class="cp-side">
+              <div class="t5">필터</div>
+              <div class="ck blue">로켓</div>
+              <div class="ck gry">R.LUX만 보기</div>
+              <div class="ck"><span><span class="blue">로켓배송</span>만 보기</span></div>
+              <div class="ck"><span><span class="pur">로켓직구</span>만 보기</span></div>
+              <hr />
+              <div class="ck"><span class="pur">C.에비뉴</span></div>
+              <div class="ck">무료배송</div>
+              <hr />
+              <div class="t5">카테고리</div>
+              <div>전체</div><div>가전디지털</div><div>로켓직구</div><div>쿠팡수입</div><div>싱글라이프</div><div class="blue" style="font-weight:400">+ 더보기</div>
+              <hr />
+              <div class="t5">브랜드</div>
+              <div class="ck">한성컴퓨터</div><div class="ck">LG전자</div><div class="ck">주연테크</div><div class="ck">MSI</div><div class="ck">CUBIX</div><div class="blue" style="font-weight:400">+ 더보기</div>
+              <hr />
+              <div class="t5">상품 상태</div>
+            </div>
+            <div class="cp-res">
+              <div class="t4"><b>'모니터'</b>에 대한 검색결과</div>
+              <p class="cp-rel">연관검색어: <span>24인치모니터</span><span>서브모니터</span><span>와이드모니터</span><span>컴퓨터모니터</span><span>모니터</span><span>x-star모니터</span></p>
+              <div class="cp-sort"><span class="tg"></span>배송비 포함 <span class="on">✓ 쿠팡 랭킹순</span> | 낮은가격순 | 높은가격순 | 판매량순 | 최신순</div>
+              <div class="cp-ad"><Image src={adMonitor} alt="" /><span>광고</span></div>
+              <div class="cp-items">
+                <div class="cp-item">
+                  <Image src={monS1} alt="" />
+                  <p class="blur">삼성전자 가성비 컴퓨터 모니터 FHD 업무용 사무용 PC 컴퓨터 모니터, 24인치 IPS 모니터, 60.4cm</p>
+                  <p class="price-l"><span class="r">할인</span> · <b>2일 남음</b> <s>300,000원</s></p>
+                  <p class="price red"><span class="dc">52%</span>143,000원</p>
+                  <p class="meta">11/24(화) 도착 예정<br />무료배송 · 오늘출발</p>
+                  <Stars full={5} count="24" />
+                </div>
+                <div class="cp-item">
+                  <Image src={monS2} alt="" />
+                  <p class="blur">삼성전자 사무용 모니터 IPS 컴퓨터 FHD 베젤 모니터 평면, 68.6cm, 27인치/144Hz</p>
+                  <p class="price-l"><s>400,000원</s></p>
+                  <p class="price"><small style="font-size:17px">56%</small> 173,000원</p>
+                  <p class="meta">11/24(화) 도착 예정<br />무료배송 · 오늘출발</p>
+                  <Stars full={4} count="50" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import u1 from '../../assets/img/06_image_1.png';
+import u2 from '../../assets/img/06_image_2.png';
+import u3 from '../../assets/img/06_image_3.png';
+import u4 from '../../assets/img/06_image_4.png';
+import u5 from '../../assets/img/06_image_5.png';
+import u6 from '../../assets/img/06_image_6.png';
+
+const cols = [
+  [u1, u3, u5],
+  [u2, u4, u6],
+];
+---
+
+<section class="erp" id="erp" aria-labelledby="erp-title">
+  <div class="wrap grid">
+    <div class="txt">
+      <span class="pill">ERP</span>
+      <h2 class="h2" id="erp-title">자체 ERP 운영으로<br />더 쉽고 빠른 신청</h2>
+      <p class="sub">건별로 일일이 요청할 필요 없이<br />원하는 서비스를 간편하게 신청하고<br />진행 현황까지 실시간으로 확인할 수 있습니다</p>
+    </div>
+    <div class="ui" aria-hidden="true">
+      {cols.map((col) => (
+        <div class="col">
+          {col.map((src) => <Image src={src} alt="" widths={[360, 460]} sizes="(max-width: 900px) 45vw, 360px" />)}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="funnel" aria-hidden="true">
+    <svg class="f" viewBox="0 0 1920 1100" preserveAspectRatio="none">
+      <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F3F8" stop-opacity="0"></stop><stop offset=".25" stop-color="#F2F3F8"></stop><stop offset=".8" stop-color="#F6F6FA"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient></defs>
+      <path d="M0 0H1920V80C1920 330 1400 520 1270 700C1180 830 1180 980 1170 1100H750C740 980 740 830 650 700C520 520 0 330 0 80Z" fill="url(#fg)"></path>
+    </svg>
+    <div class="qball"><svg><use href="#q"></use></svg></div>
+  </div>
+</section>
