@@ -73,9 +73,14 @@ const overlay = `
   <rect x="80" y="520" width="300" height="56" rx="28" fill="#fff"/>
   <text x="230" y="557" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="26" fill="#E5392F">무료 컨설팅 신청</text>
 </svg>`;
-await sharp(bg)
-  .composite([{ input: Buffer.from(overlay) }])
-  .png({ compressionLevel: 9, palette: false })
-  .toFile(join(pub, 'og-image.png'));
+// public/og-image.png 는 디자인 시안 이미지로 교체되어 있으므로 기본은 덮어쓰지 않음.
+// 자동 생성 OG 이미지가 다시 필요하면: node scripts/make-og.mjs --og
+if (process.argv.includes('--og')) {
+  await sharp(bg)
+    .composite([{ input: Buffer.from(overlay) }])
+    .png({ compressionLevel: 9, palette: false })
+    .toFile(join(pub, 'og-image.png'));
+  console.log('✓ og-image.png 생성');
+}
 
-console.log('✓ public/ 에 og-image.png, logo.png, favicon.(svg|ico), apple-touch-icon.png, icon-*.png 생성 완료');
+console.log('✓ public/ 에 logo.png, favicon.(svg|ico), apple-touch-icon.png, icon-*.png 생성 완료');

@@ -28,7 +28,7 @@ export const SITE = {
     '인플루언서 시딩',
     '퀵업',
   ],
-  ogImage: '/og-image.png',
+  ogImage: '/og-image.png?v=2', // 이미지를 바꾸면 v 숫자를 올려 SNS 미리보기 캐시를 갱신
   ogImageAlt: '퀵업 QUICK UP — 광고비에 의존하지 않는 쿠팡 상위노출',
   themeColor: '#F04C44',
   logo: '/logo.png',
