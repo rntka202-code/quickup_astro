@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import Stars from '../Stars.astro';
 import InfoIcon from '../../assets/icons/i.svg';
+import sellerRocket from '../../assets/icons/seller_roket.svg';
+import rocketBadge from '../../assets/icons/rocket.svg';
 import mon1 from '../../assets/img/mon1.jpg';
 import mon2 from '../../assets/img/mon2.jpg';
 import mon3 from '../../assets/img/mon3.jpg';
@@ -44,7 +46,7 @@ import mon4 from '../../assets/img/mon4.jpg';
       <p class="t">LG전자 FHD 울트라기어 게이밍 모니터, 68.5cm, 27G414B</p>
       <p class="old"><span class="r">쿠폰할인</span> <s>219,000원</s></p>
       <p class="price red"><span class="dc">13%</span>189,000원</p>
-      <p class="meta"><span class="rocket">로켓</span><span class="nb">내일</span> <span class="green">내일(토) 도착</span><br /><b>무료배송</b></p>
+      <p class="meta"><Image class="dlv" src={sellerRocket} alt="판매자로켓 내일 도착" /><br /><b>무료배송</b></p>
       <Stars full={5} count="256" />
       <span class="cash">최대 9,450원 적립</span>
     </article>
@@ -54,7 +56,7 @@ import mon4 from '../../assets/img/mon4.jpg';
       <p class="t">한성컴퓨터 FHD IPS 144Hz 게이밍 모니터, 62.2cm, TFG24F14P2(일반)</p>
       <p class="old"><s>117,200원</s></p>
       <p class="price"><small>6%</small> 109,000원</p>
-      <p class="meta"><span class="rocket">로켓</span><span class="nb">내일</span> <span class="green">내일(토) 도착</span><br /><b>무료배송</b><br />새 상품, 반품 <b>(12)</b> 최저<b>75,090원</b></p>
+      <p class="meta"><Image class="dlv r" src={rocketBadge} alt="로켓 내일 도착" /><br /><b>무료배송</b><br />새 상품, 반품 <b>(12)</b> 최저<b>75,090원</b></p>
       <Stars full={5} count="5,080" />
       <span class="cash">최대 4,905원 적립</span>
     </article>

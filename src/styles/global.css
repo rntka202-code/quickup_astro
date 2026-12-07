@@ -116,6 +116,8 @@ svg.ic{width:1em;height:1em;flex:none}
   color:#8B8B8B;font-size:clamp(32px,3.6vw,68px);font-weight:400;box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .adpill .adtxt{font-size:.78em;line-height:1.2}
 .adpill .ic-i{display:block;flex:none;width:.88em;height:.88em}
+.prod .dlv{display:inline-block;width:auto;height:1.8em;max-width:100%;vertical-align:middle;margin:.1em 0 .05em}
+.prod .dlv.r{height:2em}
 .prod .t{margin-top:28px;filter:blur(3px);color:#555;font-size:clamp(13px,1vw,18px);line-height:1.5}
 .prod .note{margin-top:22px;font-size:clamp(13px,1vw,18px);color:#C4170C}
 .prod .chip{display:inline-block;margin-top:22px;padding:3px 14px 3px 10px;background:#1F2A44;color:#fff;font-size:clamp(13px,1vw,17px);font-weight:700;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
