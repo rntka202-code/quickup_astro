@@ -151,7 +151,7 @@ svg.ic{width:1em;height:1em;flex:none}
 .rv p{margin-top:clamp(22px,2.4vw,46px);font-size:clamp(16px,1.3vw,25px);font-weight:300;line-height:1.85;letter-spacing:-.025em}
 
 /* ───────── TRAFFIC ───────── */
-.traffic{background:var(--warm);padding:clamp(20px,2vw,40px) 0 clamp(120px,12vw,260px)}
+.traffic{background:var(--warm);padding:clamp(20px,15.02vw,290px) 0 clamp(120px,12vw,260px)}
 .traffic .h2{margin-top:clamp(40px,4vw,80px)}
 .traffic .sub{margin-top:clamp(40px,4vw,80px);line-height:1.55}
 .rank-chart{margin-top:clamp(90px,10vw,220px)}
