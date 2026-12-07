@@ -1,0 +1,40 @@
+# main 브랜치에 push 하면 GitHub Pages 에 자동 배포합니다.
+# 저장소 변수 PAGES_BASE 가 있으면 그 하위 경로(예: /quickup_astro)로 빌드합니다 — 도메인 연결 전 임시 주소용.
+# quickup.co.kr 연결 후에는 PAGES_BASE 변수를 지우고 다시 배포하면 됩니다.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+        with:
+          node-version: 24
+        env:
+          BASE_PATH: ${{ vars.PAGES_BASE }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

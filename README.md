@@ -66,6 +66,23 @@ public/                   og-image, 아이콘, 매니페스트
 scripts/make-og.mjs       OG·아이콘 생성기
 ```
 
+## 배포 (GitHub Pages)
+
+`main` 브랜치에 push 하면 `.github/workflows/deploy.yml` 이 자동으로 빌드·배포합니다.
+
+- **도메인 연결 전**: 저장소 변수 `PAGES_BASE=/quickup_astro` 로 임시 주소
+  `https://rntka202-code.github.io/quickup_astro/` 에 배포됩니다. 이 빌드는 검색엔진 색인 차단(noindex) 상태입니다.
+- **quickup.co.kr 연결**: 가비아 DNS 에 아래 레코드를 넣은 뒤,
+  저장소 Settings → Pages → Custom domain 에 `quickup.co.kr` 입력, `PAGES_BASE` 변수 삭제 후 Actions 에서 재배포.
+
+| 타입 | 호스트 | 값 |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `rntka202-code.github.io.` |
+
 ## 배포 후 할 일
 1. 구글 서치콘솔 · 네이버 서치어드바이저에 사이트 등록 → `sitemap-index.xml` 제출
 2. [리치 결과 테스트](https://search.google.com/test/rich-results)로 FAQ·조직 스키마 확인
