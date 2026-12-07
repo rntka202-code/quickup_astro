@@ -114,7 +114,8 @@ svg.ic{width:1em;height:1em;flex:none}
 .prod .flag{left:-2px;top:-48px;width:46px;height:62px;font-size:26px;line-height:54px}
 .adpill{position:absolute;left:8%;top:calc(100% + 26px);z-index:2;display:flex;align-items:center;gap:.25em;padding:.08em .38em .08em .5em;border-radius:999px;background:rgba(255,255,255,.88);
   color:#8B8B8B;font-size:clamp(32px,3.6vw,68px);font-weight:400;box-shadow:0 6px 24px rgba(0,0,0,.08)}
-.adpill i{display:flex;align-items:center;justify-content:center;width:.88em;height:.88em;border-radius:50%;background:#9AA0AB;color:#fff;font:700 .6em/1 var(--en)}
+.adpill .adtxt{font-size:.78em;line-height:1.2}
+.adpill .ic-i{display:block;flex:none;width:.88em;height:.88em}
 .prod .t{margin-top:28px;filter:blur(3px);color:#555;font-size:clamp(13px,1vw,18px);line-height:1.5}
 .prod .note{margin-top:22px;font-size:clamp(13px,1vw,18px);color:#C4170C}
 .prod .chip{display:inline-block;margin-top:22px;padding:3px 14px 3px 10px;background:#1F2A44;color:#fff;font-size:clamp(13px,1vw,17px);font-weight:700;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
